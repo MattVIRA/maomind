@@ -1,0 +1,27 @@
+# Secrets
+.env
+
+# Données, index et logs (on garde seulement les dossiers)
+data/**
+!data/raw/
+!data/clean/
+!data/**/.gitkeep
+index/*
+!index/.gitkeep
+logs/*
+!logs/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# macOS
+.DS_Store
+
+CLAUDE.md

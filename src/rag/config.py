@@ -1,0 +1,38 @@
+"""Configuration centrale du projet.
+
+Lit les réglages depuis les variables d'environnement et le fichier `.env`
+(fournisseur LLM, modèle d'embeddings, chemins, nombre de résultats).
+C'est le seul endroit où ces valeurs sont définies : le reste du code reçoit
+un objet `Settings` au lieu d'utiliser des valeurs en dur.
+"""
+
+from pathlib import Path
+
+from pydantic import Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    """Réglages du RAG, chargés depuis `.env`."""
+
+    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
+
+    # LLM (API compatible OpenAI : Ollama, OpenRouter, Z.ai…)
+    llm_base_url: str = "http://localhost:11434/v1"
+    llm_api_key: str = Field(default="ollama", repr=False)  # repr=False : jamais affichée
+    llm_model: str = "qwen2.5:7b"
+    llm_reasoning_effort: str = ""  # "none" = sans réflexion ; vide = défaut du fournisseur
+
+    # Embeddings : toujours en local, même si le LLM est distant
+    embed_base_url: str = "http://localhost:11434/v1"
+    embed_api_key: str = Field(default="ollama", repr=False)
+    # Un seul modèle pour tout le corpus (en changer = réindexer)
+    embed_model: str = "nomic-embed-text"
+
+    # Chemins
+    data_dir: Path = Path("data")
+    index_path: Path = Path("index")
+    query_log_path: Path = Path("logs/queries.jsonl")
+
+    # Recherche
+    top_k: int = Field(default=5, ge=1, le=50)
