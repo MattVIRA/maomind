@@ -5,6 +5,7 @@ description = "RAG de production musicale qui répond en citant ses sources."
 readme = "RAG_PROD_MUSICALE.md"
 requires-python = ">=3.12"
 dependencies = [
+    "beautifulsoup4>=4.15.0",
     "openai>=2.0",
     "pydantic>=2.0",
     "pydantic-settings>=2.0",

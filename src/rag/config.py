@@ -34,5 +34,11 @@ class Settings(BaseSettings):
     index_path: Path = Path("index")
     query_log_path: Path = Path("logs/queries.jsonl")
 
+    # Nettoyage : en dessous, le document est considéré comme sans contenu utile
+    min_clean_words: int = Field(default=30, ge=1)
+
+    # Chunking : une section plus courte est fusionnée avec une voisine
+    min_chunk_words: int = Field(default=30, ge=1)
+
     # Recherche
     top_k: int = Field(default=5, ge=1, le=50)

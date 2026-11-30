@@ -1,0 +1,149 @@
+[
+  {
+    "id": "q01",
+    "question": "Quelle est la différence entre mono et centré ?",
+    "type": "direct",
+    "expected_ids": ["<E1020005-18DE70C8665FA820-1419B31F@shopify.com>"],
+    "expected_answer": "Mono ne veut pas dire centré : une source mono est localisée précisément, mais peut venir du milieu, d'un côté ou de n'importe quel entre-deux."
+  },
+  {
+    "id": "q02",
+    "question": "Pourquoi un son ne peut-il pas être à la fois très large et très punchy ?",
+    "type": "direct",
+    "expected_ids": ["<E1020005-18DF0E3CAD3E8408-8C7128E6@shopify.com>"],
+    "expected_answer": "Ce qui est identique à gauche et à droite (le M) s'accumule et donne du punch ; plus les deux côtés diffèrent (le S), moins ça s'accumule."
+  },
+  {
+    "id": "q03",
+    "question": "Pourquoi un cours actif donne-t-il l'impression d'apprendre moins ?",
+    "type": "direct",
+    "expected_ids": ["<E1020005-18E1BD918A07CA1A-D152C33C@shopify.com>"],
+    "expected_answer": "Parce que l'effort ressemble à de la difficulté et qu'on le prend pour un échec, alors qu'on apprend davantage (étude de Harvard, 2019)."
+  },
+  {
+    "id": "q04",
+    "question": "Est-ce qu'il faut des enceintes haut de gamme dans une super acoustique pour faire un bon mastering ?",
+    "type": "direct",
+    "expected_ids": ["<E1020005-18D229CD9BF17F31-D6C81581@shopify.com>"],
+    "expected_answer": "Non : ça aide et ça fait gagner du temps, mais on peut sonner dans les standards avec un bon casque ; le matériel n'est pas le vrai facteur bloquant, l'expérience et la culture musicale comptent aussi."
+  },
+  {
+    "id": "q05",
+    "question": "Quelles bases faut-il apprendre en premier quand on stagne en production ?",
+    "type": "direct",
+    "expected_ids": ["<E1020005-18EA57C55A74E76C-0A634CE2@shopify.com>"],
+    "expected_answer": "D'abord les bases de l'audio (son, fréquence, amplitude, acoustique, psychoacoustique), auxquelles s'ajoute le metering pour le gain staging."
+  },
+  {
+    "id": "q06",
+    "question": "Je dois mettre la reverb avant ou après le pan ?",
+    "type": "reformulated",
+    "expected_ids": ["<E1020005-18DE70C8665FA820-1419B31F@shopify.com>"],
+    "expected_answer": "Après : idéalement on pane d'abord, puis on envoie la source panée dans la reverb, sinon la reverb est panée aussi et ce n'est pas réaliste."
+  },
+  {
+    "id": "q07",
+    "question": "Pourquoi mes instruments placés tout au bord deviennent plus faibles quand j'écoute sur une enceinte mono ?",
+    "type": "reformulated",
+    "expected_ids": ["<E1020005-18DF94558700F488-C35AF854@shopify.com>"],
+    "expected_answer": "La somme mono ne garde que le M, où une source pannée à fond est à moitié : elle perd du niveau par rapport au centre et la balance change."
+  },
+  {
+    "id": "q08",
+    "question": "J'ai empilé des voix désaccordées sur ma basse et le grave est devenu bizarre, pourquoi ?",
+    "type": "reformulated",
+    "expected_ids": ["<E1020005-18DF45B1471EC6D9-797321A9@shopify.com>"],
+    "expected_answer": "L'unisson crée du hors-phase qui descend jusque dans le sub et la fondamentale : il faut garder le sub propre dès le synthé."
+  },
+  {
+    "id": "q09",
+    "question": "Mon morceau se met à grésiller dès que je monte le volume final, quel élément du mix dois-je vérifier ?",
+    "type": "reformulated",
+    "expected_ids": ["<E1020005-18E93287AEA44088-3E6DA27F@shopify.com>"],
+    "expected_answer": "Les basses : un léger excès allonge le temps de clipping, donc la saturation s'entend plus vite ; il faut trouver le bon dosage, pas les supprimer."
+  },
+  {
+    "id": "q10",
+    "question": "Je n'ose jamais faire écouter mes morceaux, comment prendre de l'assurance ?",
+    "type": "reformulated",
+    "expected_ids": ["<E1020005-18E83324B1CA0FA4-B7465576@shopify.com>"],
+    "expected_answer": "Apprendre à se juger et accumuler des réussites : comparer à des références au même LUFS, se fixer de petits objectifs, demander des retours précis et finir ses morceaux."
+  },
+  {
+    "id": "q11",
+    "question": "Comment découvrir comment est fabriqué un son que j'aime dans un synthé ?",
+    "type": "reformulated",
+    "expected_ids": ["<E1020005-18E2230FF1AA1E98-DC6AED45@shopify.com>"],
+    "expected_answer": "Par reverse engineering : ouvrir des presets, observer sources, enveloppes, mouvements de pitch ou de filtre et modulations, puis essayer de les répliquer."
+  },
+  {
+    "id": "q12",
+    "question": "Je débute, est-ce que je dois m'acheter plein d'effets pour mixer ?",
+    "type": "reformulated",
+    "expected_ids": ["<E1020005-18EB0A02D64160F4-93595066@shopify.com>"],
+    "expected_answer": "Non : les plugins du DAW contiennent en gros tous les outils nécessaires, l'important est d'apprendre les traitements spectraux, dynamiques et temporels."
+  },
+  {
+    "id": "q13",
+    "question": "Comment utiliser Utility dans Ableton pour écouter seulement le S ?",
+    "type": "exact_term",
+    "expected_ids": ["<E1020005-18DF94558700F488-C35AF854@shopify.com>"],
+    "expected_answer": "Sur le master, clic droit sur le potard Width, passer en mode Mid/Side, puis tourner à fond à droite sur 100S."
+  },
+  {
+    "id": "q14",
+    "question": "C'est quoi le Clip to Zero ?",
+    "type": "exact_term",
+    "expected_ids": ["<E1020005-18E7961FC5002BDD-8AA23D84@shopify.com>"],
+    "expected_answer": "Du clipping par étapes, partout dans le track ; le mail ne détaille pas davantage la technique."
+  },
+  {
+    "id": "q15",
+    "question": "Qui est Alan Blumlein ?",
+    "type": "exact_term",
+    "expected_ids": ["<E1020005-18DF45B1471EC6D9-797321A9@shopify.com>"],
+    "expected_answer": "Un ingénieur d'EMI qui a déposé le brevet de la stéréo en décembre 1931 et à qui on attribue aussi la prise de son M/S."
+  },
+  {
+    "id": "q16",
+    "question": "À quel moment d'une prod faut-il décider de la largeur stéréo des sons ?",
+    "type": "multi_source",
+    "expected_ids": [
+      "<E1020005-18DF0E3CAD3E8408-8C7128E6@shopify.com>",
+      "<E1020005-18DF45B1471EC6D9-797321A9@shopify.com>"
+    ],
+    "expected_answer": "Dès le tout début : à l'enregistrement, au sound design et dans le choix des sons, plutôt qu'au mixage."
+  },
+  {
+    "id": "q17",
+    "question": "Pourquoi les défauts de mon mix ressortent quand je pousse le loudness ?",
+    "type": "multi_source",
+    "expected_ids": [
+      "<E1020005-18E583E387AFDFC0-82EC1A51@shopify.com>",
+      "<E1020005-18E6C6AD88F40B97-35687877@shopify.com>",
+      "<E1020005-18E93287AEA44088-3E6DA27F@shopify.com>"
+    ],
+    "expected_answer": "Pousser met le mix sous stress : séparation, équilibre ou arrangement bancals s'entendent aussitôt, et un excès de basses fait saturer."
+  },
+  {
+    "id": "q18",
+    "question": "Quelle est la recette de la pâte à crêpes ?",
+    "type": "out_of_scope",
+    "expected_ids": [],
+    "expected_answer": "Je ne sais pas."
+  },
+  {
+    "id": "q19",
+    "question": "Comment accorder une caisse claire ?",
+    "type": "out_of_scope",
+    "expected_ids": [],
+    "expected_answer": "Je ne sais pas."
+  },
+  {
+    "id": "q20",
+    "question": "Quel ratio et quelle attaque de compresseur pour une voix rap ?",
+    "type": "out_of_scope",
+    "expected_ids": [],
+    "expected_answer": "Je ne sais pas."
+  }
+]

@@ -18,6 +18,10 @@ class LoaderError(RagError):
     """Impossible de lire ou parser un fichier source."""
 
 
+class CleaningError(RagError):
+    """La forme du document ne correspond pas aux règles de nettoyage."""
+
+
 class IndexNotFoundError(RagError):
     """L'index n'existe pas encore : lancer `ingest` d'abord."""
 
