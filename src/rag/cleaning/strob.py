@@ -13,6 +13,7 @@ Les règles s'appuient sur la forme constante de ces mails :
 Dépend de BeautifulSoup. Une forme inattendue lève `CleaningError`.
 """
 
+import logging
 import re
 from typing import NamedTuple
 
@@ -21,10 +22,14 @@ from bs4 import BeautifulSoup, Tag
 from rag.errors import CleaningError
 from rag.models import BLOCK_SEPARATOR, HEADING_PREFIX, Document
 
+logger = logging.getLogger(__name__)
+
 GREETING = "Hello,"
 SIGNATURE = "Igor"
 # Pas 100 % : un intertitre peut contenir un mot en minuscules (« dB », « k-weighting »…)
 HEADING_MIN_UPPERCASE_RATIO = 0.8
+# En dessous, la coupe est suspecte : un signal promo a pu tomber dans un vrai conseil
+LOW_KEPT_RATIO = 0.25
 
 # Expressions propres à la promo : un mot trop courant couperait un vrai conseil
 PROMO_PATTERN = re.compile(
@@ -52,7 +57,15 @@ class Section(NamedTuple):
 def clean_strob(document: Document, min_words: int) -> Document | None:
     """Renvoie le document nettoyé, ou None s'il reste moins de `min_words` mots."""
     paragraphs = _body(_paragraphs(document.text), document.title)
-    sections = _sections(_before_promo(paragraphs))
+    kept = _before_promo(paragraphs)
+    if len(kept) < LOW_KEPT_RATIO * len(paragraphs):
+        logger.warning(
+            "Coupe à vérifier : « %s » (%d lignes gardées sur %d)",
+            document.title,
+            len(kept),
+            len(paragraphs),
+        )
+    sections = _sections(kept)
     if _word_count(sections) < min_words:
         return None
     return document.model_copy(update={"text": _render(sections)})

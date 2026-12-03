@@ -14,7 +14,12 @@ from typing import Annotated
 
 import typer
 
+from rag.config import Settings
+from rag.embeddings import Embedder
 from rag.errors import RagError
+from rag.models import Source
+from rag.pipeline import RAG
+from rag.pipeline import ingest as run_ingest
 
 app = typer.Typer(help="RAG de production musicale.", no_args_is_help=True)
 logger = logging.getLogger("rag")
@@ -25,13 +30,34 @@ def ingest(
     path: Annotated[Path, typer.Argument(help="Dossier contenant les sources brutes.")],
 ) -> None:
     """Lit, nettoie, découpe et indexe les sources."""
-    raise NotImplementedError("ingest : phase 4")
+    settings = Settings()
+    report = run_ingest(path, settings, Embedder(settings))
+    typer.echo(
+        f"{report.indexed} mails indexés sur {report.loaded} ({report.chunks} chunks) "
+        f"dans {settings.index_path}/"
+    )
 
 
 @app.command()
 def ask(question: Annotated[str, typer.Argument(help="La question à poser.")]) -> None:
     """Pose une question au RAG et affiche la réponse avec ses sources."""
-    raise NotImplementedError("ask : phase 4")
+    answer = RAG.from_settings(Settings()).ask(question)
+    typer.echo(answer.answer)
+    typer.echo("\nExtraits consultés :")
+    for source in answer.sources:
+        typer.echo(f"- {_format_source(source)}")
+
+
+def _format_source(source: Source) -> str:
+    """Met une source en forme pour l'affichage."""
+    parts = [f"« {source.title} »"]
+    if source.date:
+        parts.append(f"{source.date:%d/%m/%Y}")
+    if source.section:
+        parts.append(source.section)
+    if source.score is not None:
+        parts.append(f"score {source.score:.2f}")
+    return " | ".join(parts)
 
 
 @app.command(name="eval")
@@ -49,6 +75,8 @@ def reindex() -> None:
 def main() -> None:
     """Lance la CLI avec la gestion centralisée des erreurs."""
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
+    # Une ligne par requête HTTP, sans intérêt ici
+    logging.getLogger("httpx2").setLevel(logging.WARNING)
     try:
         app(standalone_mode=False)
     except RagError as e:

@@ -26,5 +26,17 @@ class IndexNotFoundError(RagError):
     """L'index n'existe pas encore : lancer `ingest` d'abord."""
 
 
+class InvalidIndexError(RagError):
+    """L'index est illisible ou incompatible avec la configuration."""
+
+
+class EmbeddingError(RagError):
+    """Échec du calcul des embeddings."""
+
+
+class InvalidQuestionError(RagError):
+    """La question est vide ou trop longue."""
+
+
 class LLMError(RagError):
     """Échec de l'appel au LLM (serveur injoignable, modèle absent, quota…)."""
