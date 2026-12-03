@@ -11,6 +11,10 @@ import datetime as dt  # alias : évite le conflit entre le champ `date` et le t
 
 from pydantic import BaseModel, Field
 
+# Marque les intertitres dans le texte nettoyé : le nettoyage l'écrit, le chunking le lit
+HEADING_PREFIX = "## "
+BLOCK_SEPARATOR = "\n\n"
+
 
 class Document(BaseModel):
     """Un document source, avant découpage."""

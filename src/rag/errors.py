@@ -18,8 +18,24 @@ class LoaderError(RagError):
     """Impossible de lire ou parser un fichier source."""
 
 
+class CleaningError(RagError):
+    """La forme du document ne correspond pas aux règles de nettoyage."""
+
+
 class IndexNotFoundError(RagError):
     """L'index n'existe pas encore : lancer `ingest` d'abord."""
+
+
+class InvalidIndexError(RagError):
+    """L'index est illisible ou incompatible avec la configuration."""
+
+
+class EmbeddingError(RagError):
+    """Échec du calcul des embeddings."""
+
+
+class InvalidQuestionError(RagError):
+    """La question est vide ou trop longue."""
 
 
 class LLMError(RagError):
