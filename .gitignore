@@ -10,6 +10,8 @@ index/*
 !index/.gitkeep
 logs/*
 !logs/.gitkeep
+# Rapports d'évaluation : contiennent des réponses tirées des mails
+eval/results/
 
 # Python
 __pycache__/

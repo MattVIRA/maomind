@@ -4,7 +4,7 @@ Façade fine au-dessus de la librairie `rag` : chaque commande appelle une fonct
 de `src/rag/` et se contente d'afficher le résultat. C'est aussi ici que les erreurs
 métier (`RagError`) sont gérées de façon centralisée : message clair et code de sortie 1.
 
-Commandes : ingest, ask, eval, reindex (à implémenter au fil des phases).
+Commandes : ingest, ask, eval (option --answers), reindex (à implémenter).
 """
 
 import logging
@@ -17,6 +17,7 @@ import typer
 from rag.config import Settings
 from rag.embeddings import Embedder
 from rag.errors import RagError
+from rag.evaluation import AnswerResult, EvalReport, RetrievalScores, run_eval, save_report
 from rag.models import Source
 from rag.pipeline import RAG
 from rag.pipeline import ingest as run_ingest
@@ -61,9 +62,51 @@ def _format_source(source: Source) -> str:
 
 
 @app.command(name="eval")
-def evaluate() -> None:
-    """Lance le jeu d'évaluation."""
-    raise NotImplementedError("eval : phase 5")
+def evaluate(
+    answers: Annotated[
+        bool, typer.Option("--answers", help="Évalue aussi les réponses du LLM (plus long).")
+    ] = False,
+) -> None:
+    """Lance le jeu d'évaluation et sauvegarde le rapport."""
+    settings = Settings()
+    report = run_eval(RAG.from_settings(settings), settings, with_answers=answers)
+    _print_retrieval(report)
+    if report.answers is not None:
+        _print_answers(report.answers)
+    typer.echo(f"\nRapport : {save_report(report, settings.eval_results_dir)}")
+
+
+def _print_retrieval(report: EvalReport) -> None:
+    """Affiche les mesures de recherche par type, puis les questions ratées."""
+    k = report.k
+    typer.echo(f"Recherche : le LLM reçoit les mails des {k} premiers chunks")
+    typer.echo(f"{'type':<14}{'n':>3}{'hit@1':>8}{f'hit@{k}':>8}{'MRR':>7}")
+    for name, scores in [*report.scores_by_type.items(), ("total", report.total)]:
+        typer.echo(_format_scores(name, scores))
+    missed = [r for r in report.retrieval if r.chunk_rank is None or r.chunk_rank > k]
+    if missed:
+        typer.echo(f"\nBon mail hors des {k} premiers chunks :")
+    for r in missed:
+        typer.echo(f"- {r.id} ({r.type}) : chunk {r.chunk_rank}, mail {r.mail_rank}")
+
+
+def _format_scores(name: str, scores: RetrievalScores) -> str:
+    """Met en forme une ligne du tableau des mesures."""
+    n = scores.count
+    return (
+        f"{name:<14}{n:>3}{f'{scores.hit_at_1}/{n}':>8}"
+        f"{f'{scores.hit_at_k}/{n}':>8}{scores.mrr:>7.2f}"
+    )
+
+
+def _print_answers(answers: list[AnswerResult]) -> None:
+    """Affiche le bilan des refus ; la justesse se lit dans le rapport."""
+    out_of_scope = [a for a in answers if a.type == "out_of_scope"]
+    refused_ok = sum(a.refused for a in out_of_scope)
+    wrong = [a.id for a in answers if not a.refusal_ok]
+    typer.echo(f"\nRéponses : hors corpus refusées {refused_ok}/{len(out_of_scope)}")
+    typer.echo(f"Refus manquant ou à tort : {', '.join(wrong) or 'aucun'}")
+    typer.echo("Justesse : à lire dans le rapport (answer face à expected_answer)")
 
 
 @app.command()
