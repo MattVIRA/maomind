@@ -38,6 +38,8 @@ class Settings(BaseSettings):
     data_dir: Path = Path("data")
     index_path: Path = Path("index")
     query_log_path: Path = Path("logs/queries.jsonl")
+    eval_questions_path: Path = Path("eval/questions.json")
+    eval_results_dir: Path = Path("eval/results")
 
     # Nettoyage : en dessous, le document est considéré comme sans contenu utile
     min_clean_words: int = Field(default=30, ge=1)

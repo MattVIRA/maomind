@@ -40,3 +40,7 @@ class InvalidQuestionError(RagError):
 
 class LLMError(RagError):
     """Échec de l'appel au LLM (serveur injoignable, modèle absent, quota…)."""
+
+
+class EvalError(RagError):
+    """Jeu d'évaluation absent ou invalide."""

@@ -2,6 +2,7 @@
 
 - `ingest` : mails → `Document` → nettoyage → chunks → vecteurs → index sauvegardé.
 - `RAG.ask` : question → vecteur → chunks proches → mails entiers → LLM → réponse et sources.
+- `RAG.retrieve` : la recherche seule, réutilisée par l'évaluation.
 
 La recherche se fait sur les sections, mais le LLM reçoit les mails entiers (« small-to-big ») :
 une section est plus facile à trouver, un mail plus facile à comprendre.
@@ -98,14 +99,21 @@ class RAG:
         store = VectorStore.load(settings.index_path, settings.embed_model)
         return cls(settings, store, Embedder(settings), LLMClient(settings))
 
-    def ask(self, question: str) -> Answer:
+    def ask(self, question: str, log: bool = True) -> Answer:
         """Répond à une question, avec les extraits consultés."""
         start = time.perf_counter()
         question = self._validate(question)
-        hits = self._store.search(self._embedder.embed_query(question), self._settings.top_k)
+        hits = self.retrieve(question, self._settings.top_k)
         answer = self._llm.complete(SYSTEM_PROMPT, build_prompt(question, self._expand(hits)))
-        self._log(question, hits, answer, time.perf_counter() - start)
+        # L'évaluation n'écrit pas dans le journal, réservé aux vraies questions
+        if log:
+            self._log(question, hits, answer, time.perf_counter() - start)
         return Answer(answer=answer, sources=[chunk.to_source(score) for chunk, score in hits])
+
+    def retrieve(self, question: str, k: int | None = None) -> list[tuple[Chunk, float]]:
+        """Renvoie les `k` chunks les plus proches et leur score ; tous si `k` vaut None."""
+        query = self._embedder.embed_query(self._validate(question))
+        return self._store.search(query, len(self._store.chunks) if k is None else k)
 
     def _validate(self, question: str) -> str:
         """Refuse une question vide ou trop longue."""
